@@ -180,28 +180,27 @@ export const PrioritySelection: React.FC = () => {
               {isGenerating ? "Chargement..." : "Aucun niveau de priorité disponible."}
             </div>
           )}
+          </div>
+          <button
+            className="kiosk-back-button"
+            onClick={() => navigate(basePath)}
+            disabled={isGenerating}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="back-icon"
+            >
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span>Retour</span>
+          </button>
         </div>
-      </div>
-
-      <button
-        className="kiosk-back-button"
-        onClick={() => navigate(basePath)}
-        disabled={isGenerating}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="back-icon"
-        >
-          <path d="M19 12H5M12 19l-7-7 7-7" />
-        </svg>
-        <span>Retour</span>
-      </button>
-    </main>
+      </main>
   </div>
 );
 };

@@ -5,23 +5,23 @@
 }
 
 .kiosk-services-wrapper {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
-  gap: 3.5rem;
-  padding: 2rem 2rem 0 2rem; /* reduced bottom padding */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    gap: 2.5rem; /* Réduit pour remonter l'ensemble */
+    padding: 1.5rem 2rem 0 2rem;
 }
 
 .priority-cards-grid {
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: 2.5rem; /* Harmonisé avec les services */
     width: 100%;
     max-width: 1000px;
     padding: 0 2rem;
-    margin-bottom: 3rem;
+    margin-bottom: 1rem; /* Réduit pour rapprocher le bouton retour */
     flex-wrap: wrap;
 }
 
@@ -107,7 +107,7 @@
     transition: all 0.2s ease;
     padding: 0.75rem 1.5rem;
     border-radius: 30px;
-    margin-top: 3rem; /* Spacing from the cards */
+    margin-top: 1rem; /* Rapproché des cartes */
 }
 
 .kiosk-back-button:hover {
@@ -168,4 +168,39 @@
         font-size: 1.8rem;
         margin-bottom: 2rem;
     }
+}
+
+/* Éliminer les barres de défilement tout en permettant le scroll tactile si besoin */
+.kiosk-container {
+    overflow: hidden; /* Empêche le défilement par défaut pour un look fixe */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.kiosk-container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.kiosk-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1 / -1;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  gap: 1.5rem;
+  text-align: center;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.kiosk-empty-state p {
+  font-size: 1.4rem;
+  margin: 0;
+  opacity: 0.9;
+  font-weight: 500;
+  color: white;
 }

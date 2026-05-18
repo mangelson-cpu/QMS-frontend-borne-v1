@@ -13,6 +13,8 @@ dist-ssr
 *.local
 src/db/
 
+.env
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
