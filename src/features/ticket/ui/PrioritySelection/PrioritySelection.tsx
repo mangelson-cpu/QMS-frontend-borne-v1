@@ -35,18 +35,11 @@ export const PrioritySelection: React.FC = () => {
       const idNum = priority.id.split('-').reduce((acc: number, char: string) => acc + char.charCodeAt(0), 0);
       return moneyImages[idNum % moneyImages.length];
     }
-    
+
     return moneyImages[0];
   };
 
-  const getTicketPrefix = (serviceName: string): string => {
-    const name = (serviceName || "").toLowerCase();
-    if (name.includes("retrait")) return "R";
-    if (name.includes("depot") || name.includes("dépôt")) return "D";
-    if (name.includes("information")) return "I";
-    if (name.includes("compte")) return "O";
-    return "T";
-  };
+
 
   const handlePrioritySelect = async (priority: any) => {
     console.log("PrioritySelection: Starting ticket generation...", {
@@ -74,6 +67,12 @@ export const PrioritySelection: React.FC = () => {
         schema_name: schemaName
       });
 
+      const peopleWaiting = typeof data.peopleWaiting === 'number' ? data.peopleWaiting : 0;
+
+      console.log(
+        `%c[TICKET GÉNÉRÉ] Numéro: ${data.ticket?.numero_ticket} | Personnes avant vous: ${peopleWaiting}`,
+        'background: #7c3aed; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold;'
+      );
       console.log("PrioritySelection: Ticket created successfully!", data.ticket);
 
       navigate(`${basePath}/done`, {
@@ -82,6 +81,7 @@ export const PrioritySelection: React.FC = () => {
           serviceName: data.serviceName,
           priorityName: data.priorityName,
           agenceName: agenceName,
+          peopleWaiting: peopleWaiting,
         },
       });
     } catch (err) {
@@ -99,14 +99,65 @@ export const PrioritySelection: React.FC = () => {
   if (!serviceId) {
     return (
       <div className="kiosk-container priority-selection-page">
+        <div className="kiosk-bg-decorator shape-1"></div>
+        <div className="kiosk-bg-decorator shape-2"></div>
+        <div className="kiosk-bg-decorator shape-3"></div>
+
+        <header className="kiosk-header">
+          <div className="kiosk-logo-group">
+            <div className="kiosk-logo-circle">
+              <span className="kiosk-logo-letter">B</span>
+            </div>
+            <div className="kiosk-logo-text-col">
+              <h1 className="kiosk-logo-title">Baobab Ticket</h1>
+              <p className="kiosk-logo-subtitle">Sélection du niveau</p>
+            </div>
+          </div>
+          <div className="kiosk-time-display">
+            {currentTime.toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </div>
+        </header>
+
         <main className="kiosk-main">
-          <h2 className="kiosk-page-title">Service non sélectionné</h2>
-          <button
-            className="kiosk-back-button"
-            onClick={() => navigate(basePath)}
-          >
-            Retour
-          </button>
+          <div className="kiosk-stepper">
+            <div className="step-dot inactive"></div>
+            <div className="step-line"></div>
+            <div className="step-dot active"></div>
+            <div className="step-line"></div>
+            <div className="step-dot inactive"></div>
+          </div>
+
+          <div className="kiosk-services-wrapper">
+            <h2 className="kiosk-page-title">Service non sélectionné</h2>
+
+            <div className="kiosk-empty-state" style={{ marginBottom: "2rem", maxWidth: "600px", margin: "0 auto 2rem auto" }}>
+              <p>
+                Veuillez d'abord sélectionner un service sur l'écran d'accueil pour continuer.
+              </p>
+            </div>
+
+            <button
+              className="kiosk-back-button"
+              onClick={() => navigate(basePath)}
+              style={{ margin: "0 auto" }}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="back-icon"
+              >
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Retour à l'accueil</span>
+            </button>
+          </div>
         </main>
       </div>
     );
@@ -151,35 +202,37 @@ export const PrioritySelection: React.FC = () => {
           </h2>
 
           <div className="priority-cards-grid">
-          {dbPriorities.length > 0 ? (
-            dbPriorities.map((priority) => (
-              <button
-                key={priority.id}
-                className={`priority-card ${isGenerating ? "disabled" : ""}`}
-                onClick={() => handlePrioritySelect(priority)}
-                disabled={isGenerating}
-              >
-                <div className="priority-card-image-wrapper">
-                  <img
-                    src={getIcon(priority)}
-                    alt={priority.nom}
-                    className="priority-image drawing-style"
-                  />
-                </div>
-                <div className="priority-card-footer">
-                  <div
-                    className="priority-dot"
-                    style={{ backgroundColor: priority.couleur }}
-                  ></div>
-                  <span className="priority-name">{priority.nom}</span>
-                </div>
-              </button>
-            ))
-          ) : (
-            <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "2rem", color: "var(--text-secondary)" }}>
-              {isGenerating ? "Chargement..." : "Aucun niveau de priorité disponible."}
-            </div>
-          )}
+            {dbPriorities.length > 0 ? (
+              dbPriorities.map((priority) => (
+                <button
+                  key={priority.id}
+                  className={`priority-card ${isGenerating ? "disabled" : ""}`}
+                  onClick={() => handlePrioritySelect(priority)}
+                  disabled={isGenerating}
+                >
+                  <div className="priority-card-image-wrapper">
+                    <img
+                      src={getIcon(priority)}
+                      alt={priority.nom}
+                      className="priority-image drawing-style"
+                    />
+                  </div>
+                  <div className="priority-card-footer">
+                    <div
+                      className="priority-dot"
+                      style={{ backgroundColor: priority.couleur }}
+                    ></div>
+                    <span className="priority-name">{priority.nom}</span>
+                  </div>
+                </button>
+              ))
+            ) : (
+              <div className="kiosk-empty-state">
+                <p>
+                  {isGenerating ? "Chargement..." : "Aucun niveau de priorité disponible."}
+                </p>
+              </div>
+            )}
           </div>
           <button
             className="kiosk-back-button"
@@ -201,6 +254,6 @@ export const PrioritySelection: React.FC = () => {
           </button>
         </div>
       </main>
-  </div>
-);
+    </div>
+  );
 };

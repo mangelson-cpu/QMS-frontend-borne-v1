@@ -116,7 +116,7 @@ async function printTicket(ticketData: {
   }
 }
 
-import { getPriorityWeight } from "../../../../shared/utils/priorityUtils";
+
 
 export const TicketGenerated: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState(15);
@@ -289,12 +289,67 @@ export const TicketGenerated: React.FC = () => {
   if (!ticket) {
     return (
       <div className="kiosk-container ticket-generated-page">
+        <div className="kiosk-bg-decorator shape-1"></div>
+        <div className="kiosk-bg-decorator shape-2"></div>
+        <div className="kiosk-bg-decorator shape-3"></div>
+
+        <header className="kiosk-header">
+          <div className="kiosk-logo-group">
+            <div className="kiosk-logo-circle">
+              <span className="kiosk-logo-letter">B</span>
+            </div>
+            <div className="kiosk-logo-text-col">
+              <h1 className="kiosk-logo-title">Baobab Ticket</h1>
+              <p className="kiosk-logo-subtitle">Confirmation</p>
+            </div>
+          </div>
+          <div className="kiosk-time-display">
+            {currentTime.toLocaleDateString("fr-FR", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+            })}
+          </div>
+        </header>
+
         <main className="kiosk-main">
-          <h2 className="ticket-title">Aucun ticket trouvé</h2>
-          <button className="home-button" onClick={() => navigate(basePath)}>
-            {" "}
-            Retour{" "}
-          </button>
+          <div className="kiosk-stepper">
+            <div className="step-dot inactive"></div>
+            <div className="step-line"></div>
+            <div className="step-dot inactive"></div>
+            <div className="step-line"></div>
+            <div className="step-dot active"></div>
+          </div>
+
+          <div className="kiosk-services-wrapper">
+            <h2 className="kiosk-page-title">Aucun ticket trouvé</h2>
+
+            <div className="kiosk-empty-state" style={{ marginBottom: "2rem", maxWidth: "600px", margin: "0 auto 2rem auto" }}>
+              <p>
+                Veuillez d'abord sélectionner un service et un niveau de priorité pour générer votre ticket.
+              </p>
+            </div>
+
+            <button
+              className="home-button"
+              onClick={() => navigate(basePath)}
+              style={{ margin: "0 auto" }}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="back-arrow"
+                style={{ width: "20px", marginRight: "8px" }}
+              >
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Retour à l'accueil</span>
+            </button>
+          </div>
         </main>
       </div>
     );

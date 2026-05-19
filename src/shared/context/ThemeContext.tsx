@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { apiClient } from "../api/apiClient";
 
 interface ThemeColors {
   primaryColor: string;
@@ -48,29 +47,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [colors, setColors] = useState<ThemeColors>(DEFAULT_COLORS);
   const [loading, setLoading] = useState(true);
 
-  const fetchColors = useCallback(async (slug?: string) => {
-    if (!slug) {
-        setCSSVariables(DEFAULT_COLORS);
-        setLoading(false);
-        return;
-    }
-    try {
-      const data = await apiClient.get(`/public/kiosk/resolve/${slug}`);
-      if (data && data.theme) {
-        const newColors = {
-            primaryColor: data.theme.primary_color,
-            secondaryColor: data.theme.secondary_color
-        };
-        setColors(newColors);
-        setCSSVariables(newColors);
-      }
-    } catch (err) {
-      console.error("Exception thème:", err);
-      setCSSVariables(DEFAULT_COLORS);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+
 
   useEffect(() => {
     // Le chargement initial se fera via KioskPage qui appellera applyColorsLocally

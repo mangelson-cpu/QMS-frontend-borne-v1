@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { Service, Agence } from "../../../../shared/types";
 import "./TicketKiosk.css";
@@ -15,7 +15,7 @@ export const TicketKiosk: React.FC<Props> = ({ userAgenceId, services: initialSe
   const [currentTime, setCurrentTime] = useState(new Date());
   const [services, setServices] = useState<Service[]>(initialServices);
   const [agence, setAgence] = useState<Agence | null>(initialAgence);
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [activeAgenceId, setActiveAgenceId] = useState<string | null>(() => {
     return userAgenceId || null;
